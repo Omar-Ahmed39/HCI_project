@@ -1,0 +1,46 @@
+<div class="min-h-screen bg-gray-50 text-gray-800 font-sans">
+
+  <nav *ngIf="user$ | async" class="bg-indigo-600 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <i class="fas fa-wallet text-2xl"></i>
+          <span class="font-bold text-xl tracking-wide">BudgetMaster</span>
+        </div>
+        <div class="hidden md:flex space-x-4">
+          <a routerLink="/dashboard" routerLinkActive="bg-indigo-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-500 transition">Dashboard</a>
+          <a routerLink="/transactions" routerLinkActive="bg-indigo-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-500 transition">Transactions</a>
+          <a routerLink="/budgets" routerLinkActive="bg-indigo-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-500 transition">Budgets</a>
+          <a routerLink="/goals" routerLinkActive="bg-indigo-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-500 transition">Goals</a><a
+            routerLink="/reports" routerLinkActive="bg-indigo-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-500 transition">Reports</a>
+          <button (click)="logout()"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-red-500 transition bg-red-600 ml-4">Logout</button>
+        </div>
+        <div class="md:hidden">
+          <button (click)="mobileMenuOpen = !mobileMenuOpen" class="text-white focus:outline-none">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="mobileMenuOpen" class="md:hidden bg-indigo-700 pb-2 px-2">
+      <a routerLink="/dashboard" (click)="mobileMenuOpen=false"
+        class="block w-full text-left px-3 py-2 rounded-md text-white hover:bg-indigo-500">Dashboard</a>
+      <button (click)="logout()"
+        class="block w-full text-left px-3 py-2 rounded-md text-white hover:bg-red-500">Logout</button>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="bg-white border-t border-gray-200 text-gray-400 py-8 mt-auto text-center">
+    <p class="mb-2">&copy; 2025 BudgetMaster. Angular & Firebase.</p>
+  </footer>
+</div>
